@@ -80,6 +80,12 @@
     <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.13" />
     <PackageVersion Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.13" />
     <PackageVersion Include="SQLitePCLRaw.core" Version="2.1.13" />
+    <!-- Azure.Storage.Blobs -> Azure.Core -> System.Text.Json 10.0.3 on net8.0 (GHSA-jhxf-6qff-p2jg,
+         vulnerable through 10.0.15). Even the newest Azure.Core asks for 10.0.10, so moving the
+         Azure SDK does not help. On net10.0 the package is part of the shared framework and is
+         pruned. Transitive pinning applies this to tests and samples; the shipped
+         DotNetBoost.Media.AzureBlobStorage references it directly on net8.0, where pinning is off. -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup Label="Integration testing">

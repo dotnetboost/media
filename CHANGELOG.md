@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+- **`DotNetBoost.Media.AzureBlobStorage` now depends on `System.Text.Json` 10.0.16 or later on
+  net8.0.** Azure.Storage.Blobs brings it in through Azure.Core at 10.0.3, which is
+  [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (vulnerable through
+  10.0.15), and no Azure.Core release asks for a patched version yet. A net8.0 application using
+  the Azure backend now gets the patched version without pinning it itself. net10.0 is unaffected:
+  there the package is part of the shared framework. No other package's dependencies change.
+
 ## [1.0.0-preview.3] - 2026-11-17
 
 ### Added
